@@ -105,10 +105,6 @@ None.
 What L<Perl::Critic::Policy> asks of a policy, answered here rather than called
 from anywhere.
 
-=head3 supported_parameters
-
-None.
-
 =cut
 
 Readonly::Scalar my $PAIR_DESC => 'defined before length on the same value';
@@ -142,10 +138,66 @@ Readonly::Hash my %CLAUSE_END => ( q{,} => 1, q{=>} => 1, q{:} => 1 );
 # Words that follow a term without being part of it.
 Readonly::Hash my %NOT_A_TERM_WORD => map { $_ => 1 } qw{for foreach x};
 
+=head3 supported_parameters
+
+None.
+
+Returns an empty list of HashRefs.
+
+    my @parameters = $policy->supported_parameters;
+
+=cut
+
 sub supported_parameters { return () }
-sub default_severity     { return $SEVERITY_LOW }
-sub default_themes       { return qw{troglodyne performance maintenance} }
-sub applies_to           { return 'PPI::Token::Word' }
+
+=head3 default_severity
+
+Low: the code that it reports does the right thing, with a call more than it
+needs.
+
+Returns Int, the C<$SEVERITY_LOW> of L<Perl::Critic::Utils>.
+
+    my $severity = $policy->default_severity;
+
+=cut
+
+sub default_severity { return $SEVERITY_LOW }
+
+=head3 default_themes
+
+C<troglodyne>, C<performance> and C<maintenance>.
+
+Returns a list of strings, the names of the themes.
+
+    my @themes = $policy->default_themes;
+
+=cut
+
+sub default_themes { return qw{troglodyne performance maintenance} }
+
+=head3 applies_to
+
+Each word, because the policy starts from each C<defined> and each C<length>.
+
+Returns Str, the class C<PPI::Token::Word>.
+
+    my $class = $policy->applies_to;
+
+=cut
+
+sub applies_to { return 'PPI::Token::Word' }
+
+=head3 violates
+
+One violation for a C<defined> paired with a C<length> of the same value, and
+one for a C<length> alone whose value is used only for its truth.
+
+Returns a list of Perl::Critic::Violation objects: one, or none when the word
+is neither.
+
+    my @violations = $policy->violates( $word, $doc );
+
+=cut
 
 sub violates {
     my ( $self, $elem, undef ) = @_;

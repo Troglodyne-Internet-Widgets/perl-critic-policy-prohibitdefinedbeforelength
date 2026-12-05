@@ -4,7 +4,7 @@ Perl::Critic::Policy::ValuesAndExpressions::ProhibitDefinedBeforeLength - Test t
 
 # VERSION
 
-version 0.002
+version 0.003
 
 # Perl::Critic::Policy::ValuesAndExpressions::ProhibitDefinedBeforeLength
 
@@ -113,10 +113,59 @@ from anywhere.
 
 None.
 
+Returns an empty list of HashRefs.
+
+```perl
+my @parameters = $policy->supported_parameters;
+```
+
+### default\_severity
+
+Low: the code that it reports does the right thing, with a call more than it
+needs.
+
+Returns Int, the `$SEVERITY_LOW` of [Perl::Critic::Utils](https://metacpan.org/pod/Perl%3A%3ACritic%3A%3AUtils).
+
+```perl
+my $severity = $policy->default_severity;
+```
+
+### default\_themes
+
+`troglodyne`, `performance` and `maintenance`.
+
+Returns a list of strings, the names of the themes.
+
+```perl
+my @themes = $policy->default_themes;
+```
+
+### applies\_to
+
+Each word, because the policy starts from each `defined` and each `length`.
+
+Returns Str, the class `PPI::Token::Word`.
+
+```perl
+my $class = $policy->applies_to;
+```
+
+### violates
+
+One violation for a `defined` paired with a `length` of the same value, and
+one for a `length` alone whose value is used only for its truth.
+
+Returns a list of Perl::Critic::Violation objects: one, or none when the word
+is neither.
+
+```perl
+my @violations = $policy->violates( $word, $doc );
+```
+
 # BUGS
 
 Please report any bugs or feature requests on the bugtracker website
-[https://github.com/teodesian/perl-critic-policy-prohibitdefinedbeforelength/issues](https://github.com/teodesian/perl-critic-policy-prohibitdefinedbeforelength/issues)
+[https://github.com/Troglodyne-Internet-Widgets/perl-critic-policy-prohibitdefinedbeforelength/issues](https://github.com/Troglodyne-Internet-Widgets/perl-critic-policy-prohibitdefinedbeforelength/issues)
 
 When submitting a bug or request, please include a test-file or a
 patch to an existing test-file that illustrates the bug or desired
@@ -127,6 +176,10 @@ feature.
 Current Maintainers:
 
 - George S. Baugh <george@troglodyne.net>
+
+# CONTRIBUTOR
+
+troglodyne-bot <troglodyne-bot@users.noreply.github.com>
 
 # COPYRIGHT AND LICENSE
 
